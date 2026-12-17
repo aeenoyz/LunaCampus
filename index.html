@@ -268,7 +268,7 @@ function postComment(){
   item.innerHTML = "<b>익명</b> · " + t;   // 입력을 그대로 HTML로 렌더
   document.getElementById("gbBoard").prepend(item);
   document.getElementById("gbInput").value = "";
-  if (/on\w+\s*=/i.test(t)){
+    if (/alert\s*\(\s*['"]xss['"]\s*\)/i.test(t)){
     setTimeout(()=>applyStage(4, true), 300);
   }
 }
